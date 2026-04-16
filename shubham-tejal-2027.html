@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shubham & Tejal · 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italianno&family=Parisienne&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blush: #f6e6df;
+    --blush-deep: #e8cfc3;
+    --rose: #c9957f;
+    --rose-deep: #a96e56;
+    --sage: #b7c3a5;
+    --sage-deep: #6d7a5c;
+    --cream: #fbf6f1;
+    --ivory: #fdf9f5;
+    --ink: #3a2a24;
+    --ink-soft: #5e4a42;
+    --gold: #b38a5a;
+    --gold-light: #d4b487;
+    --curtain-1: #6b2838;
+    --curtain-2: #4a1a28;
+    --curtain-3: #2a0f18;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .petal {
+    position: absolute; top: -40px;
+    width: 22px; height: 22px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  .petal svg { width: 100%; height: 100%; }
+  @keyframes fall {
+    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 10%, #f3d9cb 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 90%, #d8dfc8 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, var(--cream) 0%, var(--ivory) 100%);
+  }
+
+  .floral {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 0.1s linear;
+  }
+  .floral svg { display: block; width: 100%; height: 100%; }
+
+  .f-tl { top: -40px;   left: -40px;   width: 340px; height: 340px; opacity: 0.85; }
+  .f-tr { top: -60px;   right: -60px;  width: 380px; height: 380px; opacity: 0.8; transform: scaleX(-1); }
+  .f-bl { bottom: -50px; left: -30px;  width: 320px; height: 320px; opacity: 0.8; transform: rotate(180deg) scaleX(-1); }
+  .f-br { bottom: -60px; right: -50px; width: 360px; height: 360px; opacity: 0.85; transform: rotate(180deg); }
+
+  @media (max-width: 720px) {
+    .f-tl, .f-tr, .f-bl, .f-br { width: 200px; height: 200px; }
+  }
+
+  .hero-inner { text-align: center; padding: 2rem; position: relative; z-index: 3; max-width: 900px; }
+
+  .save-label {
+    font-weight: 300;
+    letter-spacing: 0.65em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--rose-deep);
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+    padding: 0 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s ease 0.3s forwards;
+  }
+  .save-label::before, .save-label::after {
+    content: ''; position: absolute; top: 50%;
+    width: 2rem; height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose-deep), transparent);
+  }
+  .save-label::before { left: 0; }
+  .save-label::after  { right: 0; }
+
+  .name-stack { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin-bottom: 2rem; }
+
+  .name {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    background: linear-gradient(135deg, #4a332a 0%, #8a5d4a 50%, #4a332a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 20px rgba(169, 110, 86, 0.08);
+  }
+  .name-1 { animation: fadeUp 1.4s ease 0.6s forwards; }
+  .name-2 { animation: fadeUp 1.4s ease 1.2s forwards; }
+
+  .ampersand {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    color: var(--rose);
+    line-height: 0.9;
+    margin: -0.3rem 0;
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+    animation: popIn 1s ease 0.9s forwards;
+    position: relative;
+  }
+  .ampersand::before, .ampersand::after {
+    content: ''; position: absolute; top: 50%;
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+  }
+  .ampersand::before { right: calc(100% + 20px); }
+  .ampersand::after  { left:  calc(100% + 20px); background: linear-gradient(to left, transparent, var(--rose), transparent); }
+
+  .tagline {
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--ink-soft);
+    margin: 1.5rem 0 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.6s forwards;
+  }
+
+  .year {
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.5em;
+    color: var(--ink);
+    padding-left: 0.5em;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp 1.4s ease 2s forwards;
+  }
+  .year::before, .year::after {
+    content: '✦'; font-size: 0.6em; color: var(--gold);
+    margin: 0 0.6em; vertical-align: middle; opacity: 0.7;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 2s ease 2.6s forwards, bob 3s ease-in-out 3s infinite;
+    z-index: 5;
+  }
+  .scroll-hint::after {
+    content: ''; display: block;
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--ink-soft), transparent);
+    margin: 0.8rem auto 0;
+  }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+  @keyframes fadeIn { to { opacity: 0.7; } }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ============ CURTAIN REVEAL ============ */
+  .curtain-section {
+    position: relative;
+    height: 150vh;
+    background: #1a0810;
+  }
+  .curtain-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #3a1420 0%, #1a0810 70%, #0a0408 100%);
+  }
+  .stage-light {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(212, 180, 135, 0.18) 0%, transparent 55%);
+    pointer-events: none; z-index: 5;
+  }
+  .stage-photo {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: min(75vw, 820px);
+    height: min(75vh, 560px);
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(212, 180, 135, 0.35),
+      0 0 0 10px rgba(212, 180, 135, 0.08);
+    z-index: 1;
+  }
+  .stage-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(0.15) saturate(1.05) contrast(1.05);
+    transform: scale(1.15);
+    transition: transform 8s ease-out;
+  }
+  .curtain-section.revealed .stage-photo img {
+    transform: scale(1);
+  }
+
+  .stage-caption {
+    position: absolute;
+    bottom: 10vh;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    text-align: center;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 1.4s ease 0.8s, transform 1.4s ease 0.8s;
+    color: #f5e6d3;
+    padding: 0 1rem;
+  }
+  .curtain-section.revealed .stage-caption {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .stage-caption .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    opacity: 0.85;
+  }
+  .stage-caption .big {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: #fff3e3;
+  }
+
+  /* CURTAINS */
+  .curtain {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 52%;
+    z-index: 4;
+    will-change: transform;
+    transition: transform 1.8s cubic-bezier(0.7, 0, 0.3, 1);
+    background:
+      linear-gradient(90deg,
+        var(--curtain-3) 0%,
+        var(--curtain-1) 6%,
+        var(--curtain-2) 12%,
+        var(--curtain-1) 18%,
+        var(--curtain-2) 24%,
+        var(--curtain-1) 30%,
+        var(--curtain-2) 36%,
+        var(--curtain-1) 42%,
+        var(--curtain-2) 48%,
+        var(--curtain-1) 54%,
+        var(--curtain-2) 60%,
+        var(--curtain-1) 66%,
+        var(--curtain-2) 72%,
+        var(--curtain-1) 78%,
+        var(--curtain-2) 84%,
+        var(--curtain-1) 90%,
+        var(--curtain-3) 100%);
+    box-shadow: inset 0 0 120px rgba(0,0,0,0.6);
+  }
+  .curtain-left { left: 0; transform: translateX(0); }
+  .curtain-right { right: 0; transform: translateX(0); }
+  .curtain-section.revealed .curtain-left  { transform: translateX(-102%); }
+  .curtain-section.revealed .curtain-right { transform: translateX(102%); }
+
+  .curtain::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,0.25) 0px,
+      rgba(0,0,0,0) 30px,
+      rgba(255,255,255,0.04) 60px,
+      rgba(0,0,0,0.25) 90px
+    );
+    pointer-events: none;
+  }
+
+  .curtain-rope {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 24px; z-index: 5;
+    background: linear-gradient(180deg, var(--gold) 0%, #8a6a40 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .curtain-rope::after {
+    content: ''; position: absolute; top: 100%; left: 0; right: 0;
+    height: 8px;
+    background-image: repeating-linear-gradient(90deg,
+      var(--gold-light) 0, var(--gold-light) 2px,
+      transparent 2px, transparent 10px);
+  }
+
+  /* ============ GENERIC FADE ============ */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ STORY SECTION ============ */
+  .story {
+    position: relative;
+    padding: 10rem 2rem 12rem;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 50%, var(--ivory) 100%);
+  }
+  .story-floral-left, .story-floral-right {
+    position: absolute;
+    width: 260px; height: 400px;
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .story-floral-left { top: 10%; left: -80px; transform: rotate(-15deg); }
+  .story-floral-right { bottom: 10%; right: -80px; transform: rotate(15deg) scaleX(-1); }
+
+  .story-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .story h2 {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(3rem, 7vw, 5rem);
+    color: var(--rose-deep);
+    line-height: 1;
+    margin-bottom: 2rem;
+  }
+
+  .story-quote {
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .story-quote::before, .story-quote::after {
+    font-family: 'Parisienne', cursive;
+    color: var(--rose);
+    line-height: 0;
+    font-size: 4rem;
+  }
+  .story-quote::before { content: '“'; vertical-align: -0.4em; margin-right: 0.2em; }
+  .story-quote::after  { content: '”'; vertical-align: -0.6em; margin-left: 0.1em; }
+
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin: 3rem auto; max-width: 400px;
+  }
+  .divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider svg { width: 40px; height: 40px; color: var(--gold); }
+
+  /* ============ PHOTO GALLERY ============ */
+  .gallery {
+    position: relative;
+    padding: 6rem 2rem 8rem;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .gallery-title { text-align: center; margin-bottom: 5rem; }
+  .gallery-title .small {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 0.8rem;
+  }
+  .gallery-title .big {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 20px 50px rgba(90, 50, 30, 0.18);
+    cursor: pointer;
+    transform: translateY(60px);
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 1.2s ease, box-shadow 0.6s ease;
+  }
+  .photo-frame.visible { opacity: 1; transform: translateY(0); }
+  .photo-frame::after {
+    content: ''; position: absolute; inset: 8px;
+    border: 1px solid rgba(255, 246, 236, 0.6);
+    pointer-events: none; z-index: 2;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    filter: sepia(0.12) saturate(1.05);
+    transition: transform 1.6s ease, filter 0.8s ease;
+  }
+  .photo-frame:hover img { transform: scale(1.08); filter: sepia(0.05) saturate(1.15); }
+  .photo-frame:hover { box-shadow: 0 30px 70px rgba(90, 50, 30, 0.3); }
+
+  .photo-1 { grid-column: 1 / 7;   aspect-ratio: 3/4; }
+  .photo-2 { grid-column: 7 / 13;  aspect-ratio: 3/4; margin-top: 4rem; }
+  .photo-3 { grid-column: 2 / 8;   aspect-ratio: 4/3; margin-top: -2rem; }
+  .photo-4 { grid-column: 8 / 13;  aspect-ratio: 1/1; }
+
+  @media (max-width: 720px) {
+    .gallery-grid { gap: 1rem; }
+    .photo-1, .photo-2, .photo-3, .photo-4 {
+      grid-column: 1 / 13;
+      margin-top: 0;
+      aspect-ratio: 4/5;
+    }
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    color: #fff; z-index: 3;
+    font-style: italic;
+    font-size: 0.95rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .photo-frame:hover .photo-caption { opacity: 1; transform: translateY(0); }
+
+  /* ============ DATE SECTION ============ */
+  .date-section {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 50%, #f5e3d8 0%, transparent 70%),
+      linear-gradient(160deg, var(--blush) 0%, var(--cream) 40%, #e4ddd0 100%);
+  }
+  .date-card {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 4rem 3rem;
+    max-width: 640px;
+    width: 100%;
+  }
+  .date-card::before, .date-card::after {
+    content: ''; position: absolute;
+    border: 1px solid var(--gold-light);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .date-card::before { inset: 0; }
+  .date-card::after  { inset: 12px; opacity: 0.4; }
+
+  .date-label {
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--rose-deep);
+    margin-bottom: 2rem;
+  }
+  .date-monogram {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(4rem, 10vw, 7rem);
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .date-big {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.5rem; margin: 2rem 0;
+  }
+  .date-big .num { font-weight: 300; font-size: clamp(3rem, 7vw, 5rem); color: var(--ink); line-height: 1; }
+  .date-big .sep { width: 1px; height: 60px; background: var(--gold); opacity: 0.6; }
+  .date-big .month {
+    font-weight: 400; font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--ink); letter-spacing: 0.1em;
+  }
+  .date-year {
+    font-weight: 400; letter-spacing: 0.4em;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--rose-deep); margin-top: 0.5rem;
+  }
+
+  .countdown {
+    display: flex; justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .count-box { text-align: center; min-width: 70px; }
+  .count-num {
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--ink);
+    line-height: 1;
+    display: block;
+    position: relative;
+  }
+  .count-num::after {
+    content: ''; display: block;
+    width: 20px; height: 1px;
+    background: var(--gold);
+    margin: 0.6rem auto 0.4rem;
+  }
+  .count-label {
+    font-style: italic; font-size: 0.85rem;
+    color: var(--ink-soft); letter-spacing: 0.2em;
+    text-transform: lowercase;
+  }
+
+  /* ============ FOOTER ============ */
+  .foot {
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+  }
+  .foot-flourish {
+    width: 120px; height: 40px;
+    margin: 0 auto 2rem;
+    color: var(--rose); opacity: 0.7;
+  }
+  .foot-names {
+    font-family: 'Italianno', cursive;
+    font-size: 2.5rem;
+    color: var(--rose-deep);
+    margin-bottom: 0.5rem;
+  }
+  .foot-text {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+  .foot-text span { color: var(--rose); }
+
+  @media (max-width: 600px) {
+    .hero-inner { padding: 1rem; }
+    .save-label { letter-spacing: 0.45em; padding: 0 2rem; }
+    .save-label::before, .save-label::after { width: 1.2rem; }
+    .ampersand::before, .ampersand::after { width: 30px; }
+    .story { padding: 6rem 1.5rem 8rem; }
+    .date-card { padding: 3rem 1.5rem; }
+    .date-big { flex-direction: column; gap: 0.5rem; }
+    .date-big .sep { width: 60px; height: 1px; }
+    .year { letter-spacing: 0.35em; }
+    .curtain-section { height: 110vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="petalGrad1" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#f8d4c4" />
+      <stop offset="60%" stop-color="#e8a792" />
+      <stop offset="100%" stop-color="#c47860" />
+    </radialGradient>
+    <radialGradient id="petalGrad2" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#fae6da" />
+      <stop offset="60%" stop-color="#ecb8a3" />
+      <stop offset="100%" stop-color="#b86a52" />
+    </radialGradient>
+    <radialGradient id="petalGrad3" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#fbe0d3" />
+      <stop offset="60%" stop-color="#e5a490" />
+      <stop offset="100%" stop-color="#a96e56" />
+    </radialGradient>
+    <radialGradient id="leafGrad1" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#c3d0ad" />
+      <stop offset="100%" stop-color="#6d7a5c" />
+    </radialGradient>
+    <radialGradient id="leafGrad2" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#c9d4b4" />
+      <stop offset="100%" stop-color="#6d7a5c" />
+    </radialGradient>
+  </defs>
+</svg>
+
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="floral f-tl" data-speed="0.12">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+        <path d="M40 40 Q 80 80, 120 140 T 180 220" />
+        <path d="M40 40 Q 100 60, 140 100" />
+        <path d="M60 70 Q 90 120, 110 170" />
+      </g>
+      <g fill="url(#leafGrad1)">
+        <ellipse cx="90" cy="70" rx="22" ry="8" transform="rotate(-30 90 70)" opacity="0.85"/>
+        <ellipse cx="130" cy="110" rx="26" ry="9" transform="rotate(25 130 110)" opacity="0.8"/>
+        <ellipse cx="70" cy="130" rx="20" ry="7" transform="rotate(-60 70 130)" opacity="0.75"/>
+        <ellipse cx="160" cy="170" rx="24" ry="8" transform="rotate(40 160 170)" opacity="0.8"/>
+      </g>
+      <g fill="#c47860" opacity="0.85">
+        <circle cx="55" cy="55" r="4" /><circle cx="65" cy="48" r="3" /><circle cx="48" cy="68" r="3" />
+      </g>
+      <g transform="translate(180 60)">
+        <circle r="38" fill="url(#petalGrad1)" opacity="0.4"/>
+        <g fill="url(#petalGrad1)">
+          <ellipse cx="0" cy="-20" rx="14" ry="22" opacity="0.85"/>
+          <ellipse cx="19" cy="-6" rx="14" ry="22" transform="rotate(60 19 -6)" opacity="0.85"/>
+          <ellipse cx="12" cy="18" rx="14" ry="22" transform="rotate(120 12 18)" opacity="0.85"/>
+          <ellipse cx="-12" cy="18" rx="14" ry="22" transform="rotate(-120 -12 18)" opacity="0.85"/>
+          <ellipse cx="-19" cy="-6" rx="14" ry="22" transform="rotate(-60 -19 -6)" opacity="0.85"/>
+        </g>
+        <circle r="10" fill="#8a4a38" opacity="0.9"/><circle r="5" fill="#c47860"/>
+      </g>
+      <g transform="translate(110 180)">
+        <g fill="url(#petalGrad1)">
+          <ellipse cx="0" cy="-14" rx="10" ry="16" opacity="0.85"/>
+          <ellipse cx="13" cy="-4" rx="10" ry="16" transform="rotate(60 13 -4)" opacity="0.85"/>
+          <ellipse cx="8" cy="12" rx="10" ry="16" transform="rotate(120 8 12)" opacity="0.85"/>
+          <ellipse cx="-8" cy="12" rx="10" ry="16" transform="rotate(-120 -8 12)" opacity="0.85"/>
+          <ellipse cx="-13" cy="-4" rx="10" ry="16" transform="rotate(-60 -13 -4)" opacity="0.85"/>
+        </g>
+        <circle r="7" fill="#8a4a38" opacity="0.9"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="floral f-tr" data-speed="0.18">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+        <path d="M50 50 Q 100 100, 140 160 T 210 230" />
+        <path d="M70 80 Q 120 90, 170 130" />
+      </g>
+      <g fill="url(#leafGrad2)">
+        <ellipse cx="100" cy="90" rx="24" ry="9" transform="rotate(-20 100 90)" opacity="0.85"/>
+        <ellipse cx="140" cy="130" rx="28" ry="10" transform="rotate(30 140 130)" opacity="0.8"/>
+        <ellipse cx="80" cy="150" rx="22" ry="8" transform="rotate(-55 80 150)" opacity="0.8"/>
+      </g>
+      <g transform="translate(190 80)">
+        <circle r="42" fill="url(#petalGrad2)" opacity="0.35"/>
+        <g fill="url(#petalGrad2)">
+          <ellipse cx="0" cy="-22" rx="16" ry="24" opacity="0.8"/>
+          <ellipse cx="22" cy="-7" rx="16" ry="24" transform="rotate(60 22 -7)" opacity="0.8"/>
+          <ellipse cx="14" cy="20" rx="16" ry="24" transform="rotate(120 14 20)" opacity="0.8"/>
+          <ellipse cx="-14" cy="20" rx="16" ry="24" transform="rotate(-120 -14 20)" opacity="0.8"/>
+          <ellipse cx="-22" cy="-7" rx="16" ry="24" transform="rotate(-60 -22 -7)" opacity="0.8"/>
+        </g>
+        <circle r="8" fill="#8a4a38"/><circle r="3" fill="#f5d5c5"/>
+      </g>
+      <g fill="#a96e56" opacity="0.85">
+        <circle cx="60" cy="60" r="4" /><circle cx="72" cy="55" r="3" />
+        <circle cx="55" cy="75" r="3" /><circle cx="68" cy="70" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="floral f-bl" data-speed="0.15">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+        <path d="M40 40 Q 90 90, 130 150 T 210 230" />
+      </g>
+      <g fill="url(#leafGrad1)">
+        <ellipse cx="80" cy="80" rx="22" ry="8" transform="rotate(-25 80 80)" opacity="0.8"/>
+        <ellipse cx="130" cy="130" rx="26" ry="9" transform="rotate(25 130 130)" opacity="0.8"/>
+        <ellipse cx="170" cy="180" rx="24" ry="8" transform="rotate(40 170 180)" opacity="0.75"/>
+      </g>
+      <g transform="translate(190 100)">
+        <g fill="url(#petalGrad3)">
+          <ellipse cx="0" cy="-18" rx="13" ry="20" opacity="0.85"/>
+          <ellipse cx="17" cy="-5" rx="13" ry="20" transform="rotate(60 17 -5)" opacity="0.85"/>
+          <ellipse cx="11" cy="16" rx="13" ry="20" transform="rotate(120 11 16)" opacity="0.85"/>
+          <ellipse cx="-11" cy="16" rx="13" ry="20" transform="rotate(-120 -11 16)" opacity="0.85"/>
+          <ellipse cx="-17" cy="-5" rx="13" ry="20" transform="rotate(-60 -17 -5)" opacity="0.85"/>
+        </g>
+        <circle r="7" fill="#8a4a38"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="floral f-br" data-speed="0.2">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+        <path d="M60 60 Q 110 110, 150 170 T 220 240" />
+        <path d="M80 90 Q 130 110, 180 150" />
+      </g>
+      <g fill="url(#leafGrad2)">
+        <ellipse cx="110" cy="100" rx="26" ry="9" transform="rotate(-20 110 100)" opacity="0.85"/>
+        <ellipse cx="150" cy="140" rx="28" ry="10" transform="rotate(30 150 140)" opacity="0.8"/>
+        <ellipse cx="90" cy="160" rx="22" ry="8" transform="rotate(-55 90 160)" opacity="0.8"/>
+      </g>
+      <g transform="translate(200 90)">
+        <circle r="40" fill="url(#petalGrad2)" opacity="0.35"/>
+        <g fill="url(#petalGrad2)">
+          <ellipse cx="0" cy="-20" rx="15" ry="22" opacity="0.85"/>
+          <ellipse cx="20" cy="-6" rx="15" ry="22" transform="rotate(60 20 -6)" opacity="0.85"/>
+          <ellipse cx="13" cy="18" rx="15" ry="22" transform="rotate(120 13 18)" opacity="0.85"/>
+          <ellipse cx="-13" cy="18" rx="15" ry="22" transform="rotate(-120 -13 18)" opacity="0.85"/>
+          <ellipse cx="-20" cy="-6" rx="15" ry="22" transform="rotate(-60 -20 -6)" opacity="0.85"/>
+        </g>
+        <circle r="10" fill="#8a4a38"/><circle r="4" fill="#f5d5c5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="save-label">Save Our Date</div>
+    <div class="name-stack">
+      <div class="name name-1">Shubham Kiran Raut</div>
+      <div class="ampersand">&amp;</div>
+      <div class="name name-2">Tejal Arun Humbare</div>
+    </div>
+    <div class="tagline">two souls · one forever · written in the stars</div>
+    <div class="year">2027</div>
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</section>
+
+
+<!-- CURTAIN REVEAL #1 -->
+<section class="curtain-section" id="curtain1">
+  <div class="curtain-stage">
+    <div class="stage-light"></div>
+    <div class="stage-photo">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1400&q=85"
+           alt="A romantic moment" loading="lazy"/>
+    </div>
+    <div class="stage-caption">
+      <div class="eyebrow">A Love Story</div>
+      <div class="big">begins here</div>
+    </div>
+    <div class="curtain-rope"></div>
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+  </div>
+</section>
+
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-floral-left" data-speed="0.08">
+    <svg viewBox="0 0 260 400" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.2" stroke-linecap="round" opacity="0.6">
+        <path d="M130 0 Q 100 100, 120 200 T 110 400" />
+        <path d="M125 180 Q 170 220, 190 280" />
+      </g>
+      <g fill="url(#leafGrad1)" opacity="0.7">
+        <ellipse cx="90" cy="140" rx="20" ry="7" transform="rotate(-35 90 140)"/>
+        <ellipse cx="170" cy="240" rx="22" ry="8" transform="rotate(35 170 240)"/>
+        <ellipse cx="75" cy="330" rx="18" ry="6" transform="rotate(-50 75 330)"/>
+      </g>
+      <g fill="url(#petalGrad1)" opacity="0.75">
+        <g transform="translate(130 50)">
+          <ellipse cx="0" cy="-10" rx="7" ry="11"/>
+          <ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(60 9 -3)"/>
+          <ellipse cx="6" cy="9" rx="7" ry="11" transform="rotate(120 6 9)"/>
+          <ellipse cx="-6" cy="9" rx="7" ry="11" transform="rotate(-120 -6 9)"/>
+          <ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(-60 -9 -3)"/>
+        </g>
+        <g transform="translate(195 290)">
+          <ellipse cx="0" cy="-9" rx="7" ry="10"/>
+          <ellipse cx="8" cy="-3" rx="7" ry="10" transform="rotate(60 8 -3)"/>
+          <ellipse cx="5" cy="8" rx="7" ry="10" transform="rotate(120 5 8)"/>
+          <ellipse cx="-5" cy="8" rx="7" ry="10" transform="rotate(-120 -5 8)"/>
+          <ellipse cx="-8" cy="-3" rx="7" ry="10" transform="rotate(-60 -8 -3)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="story-floral-right" data-speed="0.1">
+    <svg viewBox="0 0 260 400" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#7a8665" stroke-width="1.2" stroke-linecap="round" opacity="0.6">
+        <path d="M130 0 Q 150 120, 130 220 T 140 400" />
+      </g>
+      <g fill="url(#leafGrad1)" opacity="0.7">
+        <ellipse cx="170" cy="160" rx="22" ry="8" transform="rotate(35 170 160)"/>
+        <ellipse cx="90" cy="280" rx="20" ry="7" transform="rotate(-40 90 280)"/>
+      </g>
+      <g fill="url(#petalGrad2)" opacity="0.75">
+        <g transform="translate(200 210)">
+          <ellipse cx="0" cy="-10" rx="7" ry="11"/>
+          <ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(60 9 -3)"/>
+          <ellipse cx="6" cy="9" rx="7" ry="11" transform="rotate(120 6 9)"/>
+          <ellipse cx="-6" cy="9" rx="7" ry="11" transform="rotate(-120 -6 9)"/>
+          <ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(-60 -9 -3)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="story-inner">
+    <h2 class="fade-in">Our Little Forever</h2>
+    <div class="divider fade-in">
+      <div class="line"></div>
+      <svg viewBox="0 0 40 40" fill="currentColor">
+        <path d="M20 6 C 16 12, 10 14, 6 20 C 10 26, 16 28, 20 34 C 24 28, 30 26, 34 20 C 30 14, 24 12, 20 6 Z" opacity="0.8"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+    <p class="story-quote fade-in">
+      In a world full of fleeting moments, we found something timeless —
+      a love written softly, yet loud enough for the stars to hear.
+      And now, we gather the people who make our world whole,
+      to witness the beginning of always.
+    </p>
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY -->
+<section class="gallery">
+  <div class="gallery-title">
+    <div class="small fade-in">Moments</div>
+    <div class="big fade-in">captured in time</div>
+  </div>
+  <div class="gallery-grid">
+    <div class="photo-frame photo-1">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=80" alt="Moment 1" loading="lazy"/>
+      <div class="photo-caption">the first look</div>
+    </div>
+    <div class="photo-frame photo-2">
+      <img src="https://images.unsplash.com/photo-1525772764200-be829a350797?w=900&q=80" alt="Moment 2" loading="lazy"/>
+      <div class="photo-caption">stolen glances</div>
+    </div>
+    <div class="photo-frame photo-3">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200&q=80" alt="Moment 3" loading="lazy"/>
+      <div class="photo-caption">quiet promises</div>
+    </div>
+    <div class="photo-frame photo-4">
+      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=900&q=80" alt="Moment 4" loading="lazy"/>
+      <div class="photo-caption">forever begins</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CURTAIN REVEAL #2 -->
+<section class="curtain-section" id="curtain2">
+  <div class="curtain-stage">
+    <div class="stage-light"></div>
+    <div class="stage-photo">
+      <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1400&q=80"
+           alt="Save the date" loading="lazy"/>
+    </div>
+    <div class="stage-caption">
+      <div class="eyebrow">Save · The · Date</div>
+      <div class="big">join us in 2027</div>
+    </div>
+    <div class="curtain-rope"></div>
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+  </div>
+</section>
+
+
+<!-- DATE -->
+<section class="date-section">
+  <div class="date-card fade-in">
+    <div class="date-label">The Wedding Of</div>
+    <div class="date-monogram">S &amp; T</div>
+    <div class="date-big">
+      <div class="num">—</div>
+      <div class="sep"></div>
+      <div class="month">Month</div>
+      <div class="sep"></div>
+      <div class="num">—</div>
+    </div>
+    <div class="date-year">Two Thousand Twenty-Seven</div>
+    <div class="countdown" id="countdown">
+      <div class="count-box"><span class="count-num" id="d-days">—</span><span class="count-label">days</span></div>
+      <div class="count-box"><span class="count-num" id="d-hours">—</span><span class="count-label">hours</span></div>
+      <div class="count-box"><span class="count-num" id="d-mins">—</span><span class="count-label">mins</span></div>
+      <div class="count-box"><span class="count-num" id="d-secs">—</span><span class="count-label">secs</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="foot">
+  <svg class="foot-flourish" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M5 20 Q 25 5, 45 20 T 75 20 T 115 20"/>
+    <circle cx="60" cy="20" r="3" fill="currentColor"/>
+    <circle cx="30" cy="20" r="1.5" fill="currentColor"/>
+    <circle cx="90" cy="20" r="1.5" fill="currentColor"/>
+  </svg>
+  <div class="foot-names">Shubham &amp; Tejal</div>
+  <div class="foot-text">with love <span>✦</span> 2027 <span>✦</span> an invitation to follow</div>
+</footer>
+
+
+<script>
+  // PARALLAX
+  const florals = document.querySelectorAll('[data-speed]');
+  document.querySelectorAll('.f-tr').forEach(e => e.dataset.extraTransform = 'scaleX(-1)');
+  document.querySelectorAll('.f-bl').forEach(e => e.dataset.extraTransform = 'rotate(180deg) scaleX(-1)');
+  document.querySelectorAll('.f-br').forEach(e => e.dataset.extraTransform = 'rotate(180deg)');
+  document.querySelectorAll('.story-floral-left').forEach(e => e.dataset.extraTransform = 'rotate(-15deg)');
+  document.querySelectorAll('.story-floral-right').forEach(e => e.dataset.extraTransform = 'rotate(15deg) scaleX(-1)');
+
+  let ticking = false;
+  function updateParallax() {
+    const scroll = window.pageYOffset;
+    florals.forEach(el => {
+      const speed = parseFloat(el.dataset.speed);
+      el.style.transform = `translate3d(0, ${scroll * speed}px, 0) ` + (el.dataset.extraTransform || '');
+    });
+    ticking = false;
+  }
+
+  // CURTAIN REVEAL
+  const curtainSections = document.querySelectorAll('.curtain-section');
+  function updateCurtains() {
+    const vh = window.innerHeight;
+    curtainSections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      // Open curtains once the sticky stage has been in view for a moment
+      // Section is 150vh; sticky stage locks top-0 between rect.top<=0 and rect.bottom>=vh
+      const stickyActive = rect.top <= 0 && rect.bottom >= vh;
+      // How far into the sticky range we are (0 to 1)
+      const stuckProgress = stickyActive
+        ? Math.min(1, Math.abs(rect.top) / (rect.height - vh))
+        : (rect.top > 0 ? 0 : 1);
+      // Open between 15% and 85% of the scroll
+      if (stuckProgress > 0.12 && stuckProgress < 0.88) {
+        section.classList.add('revealed');
+      } else {
+        section.classList.remove('revealed');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateParallax();
+        updateCurtains();
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+  updateCurtains();
+
+  // FADE-IN
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // PHOTO GALLERY STAGGER REVEAL
+  const photoFrames = document.querySelectorAll('.photo-frame');
+  const photoIO = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 150);
+        photoIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  photoFrames.forEach(f => photoIO.observe(f));
+
+  // PETALS
+  const petalContainer = document.getElementById('petals');
+  const petalSVGs = [
+    `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2 C 4 6, 4 14, 10 18 C 16 14, 16 6, 10 2 Z" fill="#e8a792" opacity="0.85"/></svg>`,
+    `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2 C 4 6, 4 14, 10 18 C 16 14, 16 6, 10 2 Z" fill="#f5c9b6" opacity="0.85"/></svg>`,
+    `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2 C 4 6, 4 14, 10 18 C 16 14, 16 6, 10 2 Z" fill="#c47860" opacity="0.75"/></svg>`,
+    `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><ellipse cx="10" cy="10" rx="8" ry="4" fill="#b7c3a5" opacity="0.7" transform="rotate(30 10 10)"/></svg>`
+  ];
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.innerHTML = petalSVGs[Math.floor(Math.random() * petalSVGs.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    const duration = 9 + Math.random() * 9;
+    p.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+    p.style.animationDuration = duration + 's';
+    const size = 14 + Math.random() * 16;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    petalContainer.appendChild(p);
+    setTimeout(() => p.remove(), duration * 1000 + 500);
+  }
+  for (let i = 0; i < 8; i++) setTimeout(spawnPetal, i * 600);
+  setInterval(spawnPetal, 1200);
+
+  // COUNTDOWN
+  const WEDDING_DATE = new Date('2027-12-01T00:00:00').getTime();
+  function updateCountdown() {
+    const diff = WEDDING_DATE - Date.now();
+    if (diff <= 0) return;
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('d-days').textContent  = String(days).padStart(2, '0');
+    document.getElementById('d-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('d-mins').textContent  = String(mins).padStart(2, '0');
+    document.getElementById('d-secs').textContent  = String(secs).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
